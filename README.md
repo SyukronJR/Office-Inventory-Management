@@ -30,7 +30,7 @@ An office inventory and stock management web system built with **PHP**, **MySQL*
 ## Folder Structure
 
 ```text
-sibarang/
+office-inventory-management/
 ├── actions/      # Authentication handlers, session checks, and AJAX/data endpoints
 ├── assets/       # Static assets (CSS, JS, images, and chart/demo files)
 ├── config/       # Database connections (MySQLi & PDO) and core application functions
