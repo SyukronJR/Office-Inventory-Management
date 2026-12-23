@@ -1,6 +1,6 @@
 <?php 
-require 'function.php';
-require 'cek.php';
+require './config/function.php';
+require './actions/cek.php';
 
 ?>
 
