@@ -327,7 +327,7 @@ $queryBarang = mysqli_query(
               <h3 class="h5 fw-bold mb-1" style="color:var(--forest);">Daftar Stok Barang</h3>
               <p class="small mb-0" style="color:var(--ink-muted);">Klik nama barang untuk melihat detail item.</p>
             </div>
-            <a href="laporanbarang.php" class="btn-forest">
+            <a href="laporanmasuk_user.php" class="btn-forest">
               <i class="fas fa-print"></i><span>Cetak Laporan</span>
             </a>
           </div>
