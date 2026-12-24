@@ -24,10 +24,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
             $_SESSION['role'] = $user['role'];
 
             if ($user['role'] === 'admin') {
-                header('Location: index.php');
-            } else {
-                header('Location: pages/user/beranda_user.php');
-            }
+    header('Location: pages/admin/beranda.php');
+} else {
+    header('Location: pages/user/beranda_user.php');
+}
             exit;
         } else {
             $error = 'Username atau password salah.';
