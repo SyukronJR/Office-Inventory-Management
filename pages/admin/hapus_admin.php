@@ -1,28 +1,41 @@
 <?php
-require 'function.php';
+require_once __DIR__ . '/../../config/function.php';
+require_once __DIR__ . '/../../actions/cek.php';
 
-// Cek apakah user sudah login
-if (!isset($_SESSION['username'])) {
-    header("Location: login.php");
+if (($_SESSION['role'] ?? '') !== 'admin') {
+    header('Location: /sibarang/index.php');
     exit;
 }
 
-// Validasi ID
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
-    header("Location: kelola_user.php");
+    header('Location: kelola_user.php');
     exit;
 }
 
-$id = intval($_GET['id']);
+$id = (int) $_GET['id'];
+$currentUserId = (int) ($_SESSION['iduser'] ?? $_SESSION['userid'] ?? 0);
 
-// Cegah user menghapus diri sendiri (opsional)
-if (isset($_SESSION['userid']) && $_SESSION['userid'] == $id) {
+if ($currentUserId > 0 && $currentUserId === $id) {
     echo "<script>alert('Anda tidak bisa menghapus akun Anda sendiri!'); window.location.href='kelola_user.php';</script>";
     exit;
 }
 
-if (hapusUserById($id)) {
+$deleted = false;
+
+if (function_exists('hapusUserById')) {
+    $deleted = (bool) hapusUserById($id);
+} else {
+    $stmt = mysqli_prepare($conn, 'DELETE FROM `login` WHERE iduser = ?');
+    if ($stmt) {
+        mysqli_stmt_bind_param($stmt, 'i', $id);
+        $deleted = mysqli_stmt_execute($stmt) && mysqli_stmt_affected_rows($stmt) > 0;
+        mysqli_stmt_close($stmt);
+    }
+}
+
+if ($deleted) {
     echo "<script>alert('User berhasil dihapus!'); window.location.href='kelola_user.php';</script>";
 } else {
     echo "<script>alert('Gagal menghapus user.'); window.location.href='kelola_user.php';</script>";
 }
+exit;
